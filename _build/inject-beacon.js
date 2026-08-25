@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const TOKEN = '0793fe8619e844cd85e90b7dcfdef5f3';
+const TOKEN = '70fc1e4b83fd430d870380c7c7ecb55c';
 const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${TOKEN}"}'></script>`;
 const ROOT = '/home/user/CoffeeAeye-App';
 
