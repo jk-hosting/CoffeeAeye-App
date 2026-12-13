@@ -250,6 +250,8 @@
   }
   .media4 video,.media4 img{width:100%;height:100%;object-fit:cover;display:block}
   .hero-media{width:min(460px,94%);margin:0 auto}
+  .hero-media picture{display:block;height:100%}
+  .gcard picture{display:block}
   .arc{position:absolute;z-index:0;pointer-events:none;opacity:.5}
 
   /* feature band */
@@ -358,6 +360,12 @@
     .gcard{flex-basis:82%}
     .hero-media{width:min(360px,88%)}
   }
+  @media(max-width:480px){
+    .nav-in{height:auto;flex-direction:column;gap:2px;padding:4px 12px 8px}
+    .nav-in .brand{font-size:20px}
+    .nav-links{width:min(100%,360px);gap:6px;justify-content:space-between;flex-wrap:wrap}
+    .nav-links .navkeep{display:inline-flex;align-items:center;min-height:38px}
+  }
 </style>
 </head>
 <body>
@@ -418,7 +426,10 @@
     <div style="position:relative">
       <svg class="arc" style="right:-40px;top:-30px;width:300px;height:300px" viewBox="0 0 300 300" fill="none" stroke="var(--copper)" stroke-width="1.5"><circle cx="150" cy="150" r="140"/></svg>
       <div class="media4 hero-media">
-        <img src="media/10-coffee-aeye-know-your-beans.png" alt="Know your beans — a complete bean profile">
+        <picture>
+          <source type="image/webp" srcset="media/10-coffee-aeye-know-your-beans.webp">
+          <img src="media/10-coffee-aeye-know-your-beans.png" alt="Know your beans — a complete bean profile">
+        </picture>
       </div>
     </div>
   </div>
@@ -490,7 +501,7 @@
     <div class="motion">
       <div class="cell">
         <div class="media4">
-          <video src="media/anim-brew-timer-intro.mp4" autoplay muted loop playsinline></video>
+          <video loading="lazy" src="media/anim-brew-timer-intro.mp4" autoplay muted loop playsinline></video>
         </div>
         <div class="cap">
           <div class="k">Brew-along timer</div>
@@ -500,7 +511,7 @@
       </div>
       <div class="cell">
         <div class="media4">
-          <video src="media/anim-stats-countup.mp4" autoplay muted loop playsinline></video>
+          <video loading="lazy" src="media/anim-stats-countup.mp4" autoplay muted loop playsinline></video>
         </div>
         <div class="cap">
           <div class="k">Your week, counted</div>
@@ -526,12 +537,12 @@
         <p>Every bag scanned, tracked, and organised — freshness, weight, and the full spec of each coffee at a glance.</p>
       </div>
       <div class="gallery">
-        <div class="gcard"><img loading="lazy" src="media/03-coffee-aeye-shelf.png" alt="Your shelf"></div>
-        <div class="gcard"><img loading="lazy" src="media/09-coffee-aeye-bag-tracked.png" alt="Bag tracked"></div>
-        <div class="gcard"><img loading="lazy" src="media/11-coffee-aeye-spec-tiles.png" alt="Spec tiles"></div>
-        <div class="gcard"><img loading="lazy" src="media/15-coffee-aeye-bag-profile.png" alt="Bag profile"></div>
-        <div class="gcard"><img loading="lazy" src="media/13-coffee-aeye-freshness.png" alt="Freshness tracking"></div>
-        <div class="gcard"><img loading="lazy" src="media/14-coffee-aeye-remaining.png" alt="Remaining coffee"></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/03-coffee-aeye-shelf.webp"><img loading="lazy" src="media/03-coffee-aeye-shelf.png" alt="Your shelf"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/09-coffee-aeye-bag-tracked.webp"><img loading="lazy" src="media/09-coffee-aeye-bag-tracked.png" alt="Bag tracked"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/11-coffee-aeye-spec-tiles.webp"><img loading="lazy" src="media/11-coffee-aeye-spec-tiles.png" alt="Spec tiles"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/15-coffee-aeye-bag-profile.webp"><img loading="lazy" src="media/15-coffee-aeye-bag-profile.png" alt="Bag profile"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/13-coffee-aeye-freshness.webp"><img loading="lazy" src="media/13-coffee-aeye-freshness.png" alt="Freshness tracking"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/14-coffee-aeye-remaining.webp"><img loading="lazy" src="media/14-coffee-aeye-remaining.png" alt="Remaining coffee"></picture></div>
       </div>
     </div>
 
@@ -542,12 +553,12 @@
         <p>Champion recipes matched to the bean in your hand — with a built-in Brew Expert to talk any of them through.</p>
       </div>
       <div class="gallery">
-        <div class="gcard"><img loading="lazy" src="media/01-coffee-aeye-brew-expert.png" alt="Brew Expert advice"></div>
-        <div class="gcard"><img loading="lazy" src="media/02-coffee-aeye-brew-expert-chat.png" alt="Brew Expert chat"></div>
-        <div class="gcard"><img loading="lazy" src="media/05-coffee-aeye-champion-recipes.png" alt="Champion recipes"></div>
-        <div class="gcard"><img loading="lazy" src="media/04-coffee-aeye-46-method.png" alt="4:6 method"></div>
-        <div class="gcard"><img loading="lazy" src="media/07-coffee-aeye-recipe-detail.png" alt="Recipe detail"></div>
-        <div class="gcard"><img loading="lazy" src="media/21-coffee-aeye-suggested-for-you.png" alt="Suggested for you"></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/01-coffee-aeye-brew-expert.webp"><img loading="lazy" src="media/01-coffee-aeye-brew-expert.png" alt="Brew Expert advice"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/02-coffee-aeye-brew-expert-chat.webp"><img loading="lazy" src="media/02-coffee-aeye-brew-expert-chat.png" alt="Brew Expert chat"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/05-coffee-aeye-champion-recipes.webp"><img loading="lazy" src="media/05-coffee-aeye-champion-recipes.png" alt="Champion recipes"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/04-coffee-aeye-46-method.webp"><img loading="lazy" src="media/04-coffee-aeye-46-method.png" alt="4:6 method"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/07-coffee-aeye-recipe-detail.webp"><img loading="lazy" src="media/07-coffee-aeye-recipe-detail.png" alt="Recipe detail"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/21-coffee-aeye-suggested-for-you.webp"><img loading="lazy" src="media/21-coffee-aeye-suggested-for-you.png" alt="Suggested for you"></picture></div>
       </div>
     </div>
 
@@ -558,9 +569,9 @@
         <p>Guided pours, every session logged, and precise dial-in feedback that sharpens the next brew.</p>
       </div>
       <div class="gallery">
-        <div class="gcard"><img loading="lazy" src="media/06-coffee-aeye-from-bag-to-brew.png" alt="From bag to brew"></div>
-        <div class="gcard"><img loading="lazy" src="media/08-coffee-aeye-brew-log.png" alt="Brew log"></div>
-        <div class="gcard"><img loading="lazy" src="media/12-coffee-aeye-dialled-in.png" alt="Dialled in"></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/06-coffee-aeye-from-bag-to-brew.webp"><img loading="lazy" src="media/06-coffee-aeye-from-bag-to-brew.png" alt="From bag to brew"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/08-coffee-aeye-brew-log.webp"><img loading="lazy" src="media/08-coffee-aeye-brew-log.png" alt="Brew log"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/12-coffee-aeye-dialled-in.webp"><img loading="lazy" src="media/12-coffee-aeye-dialled-in.png" alt="Dialled in"></picture></div>
       </div>
     </div>
 
@@ -571,9 +582,9 @@
         <p>Every rating builds a palate profile, surfaces your real habits, and tunes suggestions to what you actually enjoy.</p>
       </div>
       <div class="gallery">
-        <div class="gcard"><img loading="lazy" src="media/17-coffee-aeye-your-palate.png" alt="Your palate"></div>
-        <div class="gcard"><img loading="lazy" src="media/20-coffee-aeye-your-habits.png" alt="Your habits"></div>
-        <div class="gcard"><img loading="lazy" src="media/19-coffee-aeye-how-you-brew.png" alt="How you brew"></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/17-coffee-aeye-your-palate.webp"><img loading="lazy" src="media/17-coffee-aeye-your-palate.png" alt="Your palate"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/20-coffee-aeye-your-habits.webp"><img loading="lazy" src="media/20-coffee-aeye-your-habits.png" alt="Your habits"></picture></div>
+        <div class="gcard"><picture><source type="image/webp" srcset="media/19-coffee-aeye-how-you-brew.webp"><img loading="lazy" src="media/19-coffee-aeye-how-you-brew.png" alt="How you brew"></picture></div>
       </div>
     </div>
   </div>
