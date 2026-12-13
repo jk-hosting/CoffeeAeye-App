@@ -93,10 +93,10 @@ const crumbs = (leaf, leafUrl) => ({
 
 // ---------------------------------------------------------------- converter
 const converter = `${HEAD({
-  title: 'Grinder setting converter — move a grind setting between 18 grinders | Coffee Aeye',
-  desc: 'Convert a grind setting from one coffee grinder to another. Comandante to 1Zpresso, Baratza to Fellow, DF64 to Niche — 18 grinders mapped through one universal scale.',
+  title: `Grinder setting converter — move a grind setting between ${SPECS.length} grinders | Coffee Aeye`,
+  desc: `Convert a grind setting from one coffee grinder to another. Comandante to 1Zpresso, Baratza to Fellow, DF64 to Niche — ${SPECS.length} grinders mapped through one universal scale.`,
   canon: 'https://coffeeaeye.com/tools/grinder-converter.html',
-  ogtitle: 'Grinder setting converter — 18 grinders, one scale',
+  ogtitle: `Grinder setting converter — ${SPECS.length} grinders, one scale`,
   ogdesc: 'Comandante to 1Zpresso, Baratza to Fellow, DF64 to Niche. Convert a grind setting between any two grinders.',
   depth: '../',
   ld: {
@@ -105,7 +105,7 @@ const converter = `${HEAD({
       webApp(
         'Grinder setting converter',
         'https://coffeeaeye.com/tools/grinder-converter.html',
-        'Converts a grind setting from one coffee grinder to another across 18 supported grinders using a two-anchor universal grind scale.'
+        `Converts a grind setting from one coffee grinder to another across ${SPECS.length} supported grinders using a two-anchor universal grind scale.`
       ),
       crumbs('Grinder converter'),
     ],
@@ -119,7 +119,7 @@ ${NAV('../', 'tool-grinder-converter')}
     <div class="crumb"><a href="../index.html">Coffee Aeye</a> → <a href="../tools/">Tools</a> → Grinder converter</div>
     <div class="eyebrow">Free tool</div>
     <h1>Grinder setting converter.</h1>
-    <p class="lead">You found a recipe written for a grinder you do not own. This maps that setting onto yours — through the same two-anchor universal scale the app uses, across all 18 supported grinders.</p>
+    <p class="lead">You found a recipe written for a grinder you do not own. This maps that setting onto yours — through the same two-anchor universal scale the app uses, across all ${SPECS.length} supported grinders.</p>
 
     <div class="calc">
       <div class="calcgrid">
@@ -129,7 +129,7 @@ ${NAV('../', 'tool-grinder-converter')}
         </div>
         <div class="field">
           <label for="fromval">Its setting</label>
-          <input id="fromval" type="number" inputmode="decimal" step="any" value="18">
+          <input id="fromval" type="number" inputmode="decimal" step="any" value="18" aria-describedby="fromhint">
           <span class="hint" id="fromhint"></span>
         </div>
         <div class="field">
@@ -137,7 +137,7 @@ ${NAV('../', 'tool-grinder-converter')}
           <select id="to"></select>
         </div>
       </div>
-      <div class="out">
+      <div class="out" aria-live="polite">
         <div class="outrow">
           <div class="outbox">
             <div class="ok">Equivalent setting</div>
@@ -206,9 +206,25 @@ ${FOOT('../')}
       above: raw > s.max + 1e-9
     };
   }
-  function fmt(s, v){
+  function amount(s, v){
     var whole = s.step > 0 && s.step % 1 === 0;
     return (whole || v % 1 === 0) ? String(dartRound(v)) : v.toFixed(1);
+  }
+  function fmt(s, v){
+    var cpr = s.clicksPerRotation;
+    if (!cpr) return amount(s, v);
+    var clicks = dartRound(v);
+    return Math.floor(clicks / cpr) + '.' + String(clicks % cpr).padStart(2, '0');
+  }
+  function parseSetting(s, text){
+    if (!s.clicksPerRotation) return parseFloat(text);
+    // Keep the literal digits. 1.5 means turn 1, click 5, while 1.50 means click 50.
+    var t = text.trim().replace(',', '.');
+    if (!/^[0-9]+([.][0-9]{0,2})?$|^[.][0-9]{1,2}$/.test(t)) return NaN;
+    var parts = t.split('.');
+    var clicks = Number(parts[1] || 0);
+    var total = Number(parts[0]) * s.clicksPerRotation + clicks;
+    return clicks < s.clicksPerRotation && total <= s.max ? total : NaN;
   }
   function descriptorFor(u){
     var best = DESC[0], bd = Math.abs(u - best[0]);
@@ -231,14 +247,18 @@ ${FOOT('../')}
 
   function update(){
     var a = SPECS[+from.value], b = SPECS[+to.value];
-    $('fromhint').textContent = a.min + '–' + a.max + ' ' + a.unit +
-      ', step ' + (a.step % 1 === 0 ? a.step : a.step) + '';
+    $('fromhint').textContent = a.clicksPerRotation
+      ? fmt(a, a.min) + '–' + fmt(a, a.max) + ' turns.clicks. Enter 1.58 for one turn plus 58 clicks.'
+      : a.min + '–' + a.max + ' ' + a.unit + ', step ' + a.step;
 
-    var raw = parseFloat(fromval.value);
-    if (isNaN(raw)){
+    var raw = parseSetting(a, fromval.value);
+    if (!Number.isFinite(raw)){
       $('result').textContent = '—'; $('resultsub').textContent = '—';
       $('universal').textContent = '—'; $('descriptor').textContent = '—';
-      $('verdict').textContent = 'Enter a setting to convert.';
+      $('verdict').textContent = a.clicksPerRotation
+        ? 'Enter a ring position from ' + fmt(a, a.min) + ' to ' + fmt(a, a.max) +
+          '. The clicks after the point run from 00 to ' + (a.clicksPerRotation - 1) + '.'
+        : 'Enter a setting to convert.';
       return;
     }
 
@@ -250,14 +270,14 @@ ${FOOT('../')}
     $('descriptor').textContent = descriptorFor(u);
 
     if (a.id === b.id){
-      $('result').textContent = fmt(b, r.setting) + ' ' + b.unit;
+      $('result').textContent = fmt(b, clamped) + ' ' + (b.clicksPerRotation ? 'turns.clicks' : b.unit);
       $('resultsub').textContent = 'same grinder';
       $('verdict').innerHTML = 'Same grinder in and out — pick a different target to convert.';
       return;
     }
 
-    $('result').textContent = fmt(b, r.setting) + (r.below || r.above ? '' : ' ± ' + fmt(b, r.band));
-    $('resultsub').textContent = b.short + ' ' + b.unit;
+    $('result').textContent = r.below || r.above ? 'Out of range' : fmt(b, r.setting) + ' ± ' + amount(b, r.band);
+    $('resultsub').textContent = b.short + ' ' + (b.clicksPerRotation ? 'turns.clicks' : b.unit);
 
     var msg;
     if (r.below){
@@ -268,8 +288,11 @@ ${FOOT('../')}
         b.name + ' physically reaches. ' + fmt(b, r.setting) + ' is as coarse as it goes.';
     } else {
       msg = '<strong>' + a.short + ' ' + fmt(a, clamped) + '</strong> lands at roughly a ' + descriptorFor(u) +
-        ' grind — about <strong>' + fmt(b, r.setting) + ' ± ' + fmt(b, r.band) + ' ' + b.unit +
+        ' grind — about <strong>' + fmt(b, r.setting) + ' ± ' + amount(b, r.band) + ' ' + (b.clicksPerRotation ? 'click' : b.unit) +
         '</strong> on the ' + b.name + '. Start there, brew, and adjust by taste.';
+      if (b.clicksPerRotation){
+        msg += ' Read ' + fmt(b, r.setting) + ' as full turns followed by clicks (' + r.setting + ' clicks in total).';
+      }
     }
     if (raw !== clamped){
       msg += ' <span class="edge">(Input clamped to the ' + a.short + " dial's " + a.min + '–' + a.max + ' range.)</span>';
@@ -277,7 +300,16 @@ ${FOOT('../')}
     $('verdict').innerHTML = msg;
   }
 
-  from.addEventListener('change', update);
+  from.addEventListener('change', function(){
+    var a = SPECS[+from.value];
+    // Use the V60 starting point when the previous value cannot carry over.
+    var previous = fromval.valueAsNumber;
+    if (a.clicksPerRotation || fromval.type === 'text' || previous < a.min || previous > a.max){
+      fromval.type = a.clicksPerRotation ? 'text' : 'number';
+      fromval.value = fmt(a, resolve(a, 4.5).setting);
+    }
+    update();
+  });
   to.addEventListener('change', update);
   fromval.addEventListener('input', update);
   update();

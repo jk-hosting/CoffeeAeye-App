@@ -44,6 +44,17 @@
     "frenchPress": 9
   },
   {
+    "id": "timemore-millab-m01",
+    "name": "Timemore x Millab M01",
+    "short": "M01",
+    "unit": "dial",
+    "min": 0,
+    "max": 10,
+    "step": 0.1,
+    "espresso": 1.15,
+    "frenchPress": 6.85
+  },
+  {
     "id": "baratza-encore",
     "name": "Baratza Encore",
     "short": "Encore",
@@ -152,6 +163,29 @@
     "step": 1,
     "espresso": 31,
     "frenchPress": 120
+  },
+  {
+    "id": "kingrinder-k4-k6",
+    "name": "KINGrinder K4 / K6",
+    "short": "K4/K6",
+    "unit": "clicks",
+    "min": 0,
+    "max": 240,
+    "step": 1,
+    "espresso": 33,
+    "frenchPress": 118,
+    "clicksPerRotation": 60
+  },
+  {
+    "id": "1zpresso-zp6-special",
+    "name": "1Zpresso ZP6 Special",
+    "short": "ZP6",
+    "unit": "dial",
+    "min": 0,
+    "max": 9,
+    "step": 0.1,
+    "espresso": -0.5,
+    "frenchPress": 7.5
   },
   {
     "id": "kinu-m47",

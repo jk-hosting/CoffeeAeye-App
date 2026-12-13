@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const S = require('./summary.json');
-const D = '2026-08-17';
+const grinderUpdate = '2026-12-13';
+const originalDate = '2026-08-17';
 const B = 'https://coffeeaeye.com';
 
 const urls = [
@@ -14,21 +15,21 @@ const urls = [
   ['/tools/extraction-yield-calculator.html', '0.8'],
   ['/tools/four-six-calculator.html', '0.8'],
   ['/guides/v60-dial-in.html', '0.8'],
-  ['/guides/four-six-method.html', '0.8'],
-  ['/guides/reading-a-coffee-bag-label.html', '0.8'],
-  ['/guides/washed-natural-honey-process.html', '0.7'],
-  ['/guides/how-long-does-coffee-last.html', '0.7'],
-  ['/guides/roast-date-vs-best-before.html', '0.7'],
+  ['/guides/four-six-method.html', '0.8', originalDate],
+  ['/guides/reading-a-coffee-bag-label.html', '0.8', originalDate],
+  ['/guides/washed-natural-honey-process.html', '0.7', originalDate],
+  ['/guides/how-long-does-coffee-last.html', '0.7', originalDate],
+  ['/guides/roast-date-vs-best-before.html', '0.7', originalDate],
   ['/scales.html', '0.7'],
   ...S.map((s) => ['/grinders/' + s.id + '.html', '0.7']),
-  ['/support.html', '0.5'],
-  ['/privacy.html', '0.3'],
+  ['/support.html', '0.5', originalDate],
+  ['/privacy.html', '0.3', originalDate],
 ];
 
 const body = urls
   .map(
-    ([loc, pri]) =>
-      `  <url>\n    <loc>${B}${loc}</loc>\n    <lastmod>${D}</lastmod>\n    <priority>${pri}</priority>\n  </url>`
+    ([loc, pri, date = grinderUpdate]) =>
+      `  <url>\n    <loc>${B}${loc}</loc>\n    <lastmod>${date}</lastmod>\n    <priority>${pri}</priority>\n  </url>`
   )
   .join('\n');
 

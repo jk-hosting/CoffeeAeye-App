@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fellow Ode Gen 2 grind settings — full chart for every brew method | Coffee Aeye</title>
-<meta name="description" content="Fellow Ode Gen 2 grind chart: dial settings for espresso, V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.">
+<meta name="description" content="Fellow Ode Gen 2 grind chart: dial settings for V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.">
 <link rel="canonical" href="https://coffeeaeye.com/grinders/fellow-ode-gen2.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Coffee Aeye">
@@ -29,10 +29,10 @@
     {
       "@type": "Article",
       "headline": "Fellow Ode Gen 2 grind settings",
-      "description": "Fellow Ode Gen 2 grind chart: dial settings for espresso, V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.",
+      "description": "Fellow Ode Gen 2 grind chart: dial settings for V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.",
       "url": "https://coffeeaeye.com/grinders/fellow-ode-gen2.html",
       "mainEntityOfPage": "https://coffeeaeye.com/grinders/fellow-ode-gen2.html",
-      "dateModified": "2026-08-17",
+      "dateModified": "2026-12-13",
       "author": {
         "@type": "Organization",
         "name": "Coffee Aeye",
@@ -112,7 +112,7 @@
     <table>
       <thead><tr><th>Brew method</th><th class="num">Ode dial</th></tr></thead>
       <tbody>
-      <tr class="anchor-row"><td>Espresso <span class="tag">anchor</span></td><td class="num">1 <span class="edge">(finest)</span></td></tr>
+      <tr><td>Espresso</td><td class="num"><span class="edge">Out of range</span></td></tr>
       <tr><td>Moka pot</td><td class="num">1.5 ± 0.5</td></tr>
       <tr><td>AeroPress (short, fine)</td><td class="num">2 ± 0.5</td></tr>
       <tr><td>V60 / pour-over</td><td class="num">3.5 ± 0.5</td></tr>
@@ -132,20 +132,14 @@
     </div>
 
     <h2>Where these numbers come from</h2>
-    <p>Two anchors, and interpolation between them. Espresso and French press are the only two bands that manufacturers and community charts actually document with any consistency, so those are the fixed points: <strong>espresso at 0</strong> and <strong>French press at 9</strong>. Everything between is a straight line drawn through them, quantised to the dial step this dial actually resolves.</p>
+    <p>The espresso reference falls below the finest setting on the Ode. Coffee Aeye uses it only for the calculation. The French press reference is <strong>9</strong>. The chart draws a straight line between the two points and rounds each result to the nearest available step.</p>
     <p>Absolute accuracy is not possible and this page will not claim it. Burr wear, per-unit zero points and assembly tolerances all shift where a number lands. What the two-anchor method gives you is the right <em>shape</em> — correct spacing between methods, correct direction of travel — which is what you need to dial in efficiently. The rest comes from calibration.</p>
 
     <h2>How this grinder works</h2>
     <p>An 11-position dial with half-step detents between the printed numbers. The espresso anchor for this grinder sits at 0 — below the dial's physical floor of 1 — because the Ode cannot reach an espresso grind at all. Anything the app resolves below 1 is reported as "finest" rather than quoted as a real number.</p>
 
     <h2>Calibrating the chart to your own Ode</h2>
-    <p>If the chart runs consistently coarse or fine for you, do not nudge every row. Re-anchor it:</p>
-    <ol>
-      <li>Find <strong>your</strong> espresso mark — the dial step where a 1:2 shot in about 28 seconds actually happens on your machine. If you do not pull espresso, use the finest point where a moka pot does not choke.</li>
-      <li>Find <strong>your</strong> French press mark — coarse enough that a four-minute steep is clean rather than muddy, and the plunger does not fight you.</li>
-      <li>Enter both in Coffee Aeye. Replacing the two anchors corrects the zero point <em>and</em> the slope at once, and every method in between re-derives from your own two numbers.</li>
-    </ol>
-    <p>This matters more on some grinders than others — it matters most anywhere the dial is stepless or the zero is set by hand.</p>
+    <p>Start with the V60 row and brew with a fixed dose and water temperature. Adjust one step at a time, then record the setting that tastes best. Repeat with French press to check the coarse end. Leave the espresso reference as supplied.</p>
 
     <h2>Known quirks of the Ode</h2>
     <h3>It genuinely cannot grind espresso.</h3>
@@ -172,11 +166,11 @@
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye holds this chart for all 18 supported grinders and closes the loop on it. Rate a brew and it converts the fault you tasted into a concrete move — <strong>how many dial on your Ode</strong>, in your own dial numbers, not a vague "grind finer". Calibrate your two anchors once and every recipe in the app re-derives to your unit. <a href="https://play.google.com/store/apps/details?id=com.jkhosting.coffeeaeye&referrer=utm_source%3Dcoffeeaeye.com%26utm_medium%3Dweb%26utm_campaign%3Dgrinder-fellow-ode-gen2-body">Get it on Google Play</a> — €4.29, one-time.</p>
+      <p>Coffee Aeye has charts for all 21 supported grinders. Rate a brew and the app suggests <strong>which way to adjust your Ode and by how much</strong>. <a href="https://play.google.com/store/apps/details?id=com.jkhosting.coffeeaeye&referrer=utm_source%3Dcoffeeaeye.com%26utm_medium%3Dweb%26utm_campaign%3Dgrinder-fellow-ode-gen2-body">Get it on Google Play</a> — €4.29, one-time.</p>
     </div>
 
     <h2>Convert a setting to another grinder</h2>
-    <p>Settings do not transfer between grinders — click sizes, burr geometry and zero points all differ. The <a href="../tools/grinder-converter.html">grinder converter</a> maps a Ode setting onto any of the other 17 through the same universal scale this chart is built on.</p>
+    <p>Settings do not transfer between grinders — click sizes, burr geometry and zero points all differ. The <a href="../tools/grinder-converter.html">grinder converter</a> maps your Ode setting onto any of the other 20 through the same universal scale this chart is built on.</p>
 
     <h2>Other grinders</h2>
     <div class="hubgrid">
@@ -196,7 +190,7 @@
         <span class="hd">V60 at 17 ± 1 setting</span>
       </a>
     </div>
-    <p><a href="../grinders/">← All 18 grinder charts</a></p>
+    <p><a href="../grinders/">← All 21 grinder charts</a></p>
   </div>
 </main>
 

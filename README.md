@@ -67,7 +67,7 @@ A full-screen brew-along timer with a progress ring, per-step pour instructions,
 
 <table><tr>
 <td width="50%" valign="top"><b>Smart feedback loop</b><br/>Rate the cup, tag what was off (bitter, sour, weak, hollow…), and the rating advisor turns it into concrete grind, temperature, and ratio moves for your very next brew.</td>
-<td width="50%" valign="top"><b>Grinder dial mapping</b><br/>18 seeded grinder profiles (Comandante, Niche Zero, DF64, Fellow Ode, 1Zpresso, Timemore…) plus custom two-anchor mapping — every recipe shows its grind in <i>your</i> grinder's own clicks and numbers.</td>
+<td width="50%" valign="top"><b>Grinder dial mapping</b><br/>21 seeded grinder profiles (Comandante, Niche Zero, DF64, Fellow Ode, 1Zpresso, Timemore…) plus custom two-anchor mapping — every recipe shows its grind in <i>your</i> grinder's own clicks and numbers.</td>
 </tr><tr>
 <td width="50%" valign="top"><b>Brew history &amp; stats</b><br/>Every session is logged — recipe, bag, rating, notes — and rolled into weekly stats on the home screen so you can watch your brewing improve over time.</td>
 <td width="50%" valign="top"><b>Freshness &amp; reminders</b><br/>Automatic degas windows, resting timers, and local notifications tell you the moment a bag hits its flavor peak — and when it's starting to slide past it.</td>

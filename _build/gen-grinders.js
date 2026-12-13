@@ -25,15 +25,24 @@ function resolve(spec, universal) {
     aboveRange: raw > spec.max + 1e-9,
   };
 }
-function formatSetting(spec, s) {
+function formatAmount(spec, s) {
   const wholeSteps = spec.step > 0 && spec.step % 1 === 0;
   return wholeSteps || s % 1 === 0 ? String(dartRound(s)) : s.toFixed(1);
+}
+function formatSetting(spec, s) {
+  const cpr = spec.clicksPerRotation;
+  if (!cpr) return formatAmount(spec, s);
+  const clicks = dartRound(s);
+  return `${Math.floor(clicks / cpr)}.${String(clicks % cpr).padStart(2, '0')}`;
+}
+function dialUnit(spec) {
+  return spec.clicksPerRotation ? 'turns.clicks' : spec.unit;
 }
 function formatBand(spec, universal) {
   const r = resolve(spec, universal);
   if (r.belowRange) return `${formatSetting(spec, r.setting)} <span class="edge">(finest)</span>`;
   if (r.aboveRange) return `${formatSetting(spec, r.setting)} <span class="edge">(coarsest)</span>`;
-  return `${formatSetting(spec, r.setting)} ± ${formatSetting(spec, r.band)}`;
+  return `${formatSetting(spec, r.setting)} ± ${formatAmount(spec, r.band)}`;
 }
 function clicksPerUniversal(spec) {
   const slope = (spec.frenchPress - spec.espresso) / (U_FP - U_ESP);
@@ -53,7 +62,7 @@ const METHODS = [
   { name: 'Cold brew', u: 9.5 },
 ];
 
-// ---- the 18 seeded specs, verbatim from grinder_specs.dart ----------------
+// ---- seeded specs from grinder_specs.dart ---------------------------------
 // plus per-grinder editorial that makes each page genuinely distinct.
 const SPECS = [
   {
@@ -102,6 +111,17 @@ const SPECS = [
       ['The whole usable brew range is compressed.', 'Because the burr set is biased toward espresso, filter methods bunch into the top half of the collar. Small dial moves do more at the coarse end than they would on the 078.'],
       ['This is the one Timemore where espresso is genuinely on the table.', 'The 078S reaches and holds a real espresso grind, which the plain 078 does only marginally.'],
       ['Do not carry settings across from an 078.', 'They look like the same grinder and share a chassis. They do not share a chart.'],
+    ],
+  },
+  {
+    id: 'timemore-millab-m01', name: 'Timemore x Millab M01', short: 'M01', unit: 'dial',
+    min: 0, max: 10, step: 0.1, espresso: 1.15, frenchPress: 6.85,
+    kind: 'Hand grinder', burrs: '44 mm Pineapple conical',
+    blurb: 'The M01 has ten clicks between numbered marks. Read the first digit after the point as clicks past the number on the collar.',
+    mechanics: 'The external collar moves the burr by 12.5 µm per click. To find 3.3, line up the 3 and move three clicks towards 4. One more click takes you to 3.4.',
+    quirks: [
+      ['Count clicks between the marks.', 'A full number moves the burr by 125 µm. For a small correction, try a single click and keep the dose and water fixed.'],
+      ['The reference points fall between clicks.', 'The model uses 1.15 for espresso and 6.85 for French press. The chart rounds each recipe to a setting you can select on the collar.'],
     ],
   },
   {
@@ -225,6 +245,28 @@ const SPECS = [
     ],
   },
   {
+    id: 'kingrinder-k4-k6', name: 'KINGrinder K4 / K6', short: 'K4/K6', unit: 'clicks',
+    min: 0, max: 240, step: 1, clicksPerRotation: 60, espresso: 33, frenchPress: 118,
+    kind: 'Hand grinder', burrs: '48 mm conical',
+    blurb: 'Read the external ring in full turns and clicks. For example, 1.58 means one full turn plus 58 clicks, or 118 clicks from zero.',
+    mechanics: 'Each turn has 60 clicks. The digits before the point count complete turns, and the digits after it count the remaining clicks. For a V60 at 1.06, turn the ring once from your zero point and advance another six clicks.',
+    quirks: [
+      ['The next click after 1.59 is 2.00.', 'The ring starts counting again at zero after each turn. In the converter, 1.05 and 1.5 both mean five clicks into the second turn. Enter 1.50 for fifty clicks.'],
+      ['The K4 and K6 share a scale.', 'The two burr sets can give different results at the same mark. When switching between them, use the chart as a starting point and adjust by taste.'],
+    ],
+  },
+  {
+    id: '1zpresso-zp6-special', name: '1Zpresso ZP6 Special', short: 'ZP6', unit: 'dial',
+    min: 0, max: 9, step: 0.1, espresso: -0.5, frenchPress: 7.5,
+    kind: 'Hand grinder', burrs: '48 mm conical',
+    blurb: 'A filter grinder with 90 clicks per turn. Start with the pour-over row, then use the small steps between numbered marks to tune the cup.',
+    mechanics: 'Each numbered interval on the external dial contains ten clicks. A reading of 4.5 means the fifth click past 4. Turning one click coarser takes you to 4.6.',
+    quirks: [
+      ['Espresso falls outside the range.', 'Even the finest position falls short of the espresso reference. For a recipe written for another grinder, the converter flags this limit.'],
+      ['Keep track of your zero point.', 'If a familiar setting changes after cleaning, check your zero point before adjusting the recipe. Record the dial reading with your brew notes.'],
+    ],
+  },
+  {
     id: 'kinu-m47', name: 'Kinu M47 (Classic / Phoenix)', short: 'M47', unit: 'dial',
     min: 0, max: 9, step: 0.25, espresso: 2.75, frenchPress: 6.75,
     kind: 'Hand grinder', burrs: '47 mm conical',
@@ -282,6 +324,9 @@ const PLAY = (c) =>
 function methodRows(spec) {
   return METHODS.map((m) => {
     const r = resolve(spec, m.u);
+    if (r.belowRange || r.aboveRange) {
+      return `      <tr><td>${esc(m.name)}</td><td class="num"><span class="edge">Out of range</span></td></tr>`;
+    }
     const anchor = m.note === 'anchor';
     return `      <tr${anchor ? ' class="anchor-row"' : ''}><td>${esc(m.name)}${
       anchor ? ' <span class="tag">anchor</span>' : ''
@@ -299,12 +344,18 @@ function related(spec) {
 
 function page(spec) {
   const slope = clicksPerUniversal(spec);
+  const filterOnly = resolve(spec, U_ESP).belowRange;
+  const fineDial = spec.step === 0.1;
+  const unit = dialUnit(spec);
   const unitSing = spec.unit === 'clicks' ? 'click' : spec.unit === 'dial' ? 'dial step' : 'setting';
   const stepLabel = spec.step % 1 === 0 ? String(spec.step) : spec.step.toFixed(2).replace(/0$/, '');
   const title = `${spec.name} grind settings — full chart for every brew method | Coffee Aeye`;
-  const desc = `${spec.name} grind chart: dial settings for espresso, V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.`;
+  const desc = `${spec.name} grind chart: dial settings for ${filterOnly ? '' : 'espresso, '}V60, AeroPress, Chemex, French press and cold brew, with the ± band and how to calibrate the numbers to your own unit.`;
   const canon = `https://coffeeaeye.com/grinders/${spec.id}.html`;
-  const v60 = formatBand(spec, 4.5).replace(/<[^>]+>/g, '');
+  const anchorLabel = (value) => spec.clicksPerRotation ? formatSetting(spec, value) : String(value);
+  const anchorInfo = filterOnly
+    ? `The espresso reference falls below the finest setting on the ${esc(spec.short)}. Coffee Aeye uses it only for the calculation. The French press reference is <strong>${formatSetting(spec, spec.frenchPress)}</strong>.`
+    : `Coffee Aeye uses two reference points, <strong>espresso at ${anchorLabel(spec.espresso)}</strong> and <strong>French press at ${anchorLabel(spec.frenchPress)}</strong>.`;
   const rel = related(spec);
 
   const ld = {
@@ -316,7 +367,7 @@ function page(spec) {
         description: desc,
         url: canon,
         mainEntityOfPage: canon,
-        dateModified: '2026-08-17',
+        dateModified: '2026-12-13',
         author: { '@type': 'Organization', name: 'Coffee Aeye', url: 'https://coffeeaeye.com/' },
         publisher: {
           '@type': 'Organization',
@@ -391,44 +442,44 @@ ${JSON.stringify(ld, null, 2)}
     <div class="specrow">
       <div class="specitem"><span class="sk">Type</span>${esc(spec.kind)}</div>
       <div class="specitem"><span class="sk">Burrs</span>${esc(spec.burrs)}</div>
-      <div class="specitem"><span class="sk">Range</span>${formatSetting(spec, spec.min)}–${formatSetting(spec, spec.max)} ${esc(spec.unit)}</div>
+      <div class="specitem"><span class="sk">Range</span>${formatSetting(spec, spec.min)}–${formatSetting(spec, spec.max)} ${esc(unit)}</div>
       <div class="specitem"><span class="sk">Step</span>${stepLabel} ${esc(spec.unit === 'clicks' ? 'click' : spec.unit)}</div>
     </div>
 
     <h2>The chart</h2>
-    <p>Starting points, not targets. Each number carries a ± ${stepLabel}-${unitSing} band because that is the honest resolution of this dial — land inside the band, then let taste move you.</p>
+    <p>${spec.clicksPerRotation ? 'The number before ± gives the ring position in turns and clicks. The ± 1 means one click either way.' : fineDial ? 'Each click changes the dial reading by 0.1. Try the setting shown and adjust one click at a time.' : `Starting points, not targets. Each number carries a ± ${stepLabel}-${unitSing} band because that is the honest resolution of this dial — land inside the band, then let taste move you.`}</p>
     <div class="tablewrap">
     <table>
-      <thead><tr><th>Brew method</th><th class="num">${esc(spec.short)} ${esc(spec.unit)}</th></tr></thead>
+      <thead><tr><th>Brew method</th><th class="num">${esc(spec.short)} ${esc(unit)}</th></tr></thead>
       <tbody>
 ${methodRows(spec)}
       </tbody>
     </table>
     </div>
-    <p class="note">One ${unitSing} on this grinder moves the grind by about ${(1 / slope).toFixed(2)} of a point on the 1–10 universal scale — so roughly ${Math.max(1, Math.round(slope * 0.5))} ${
+    <p class="note">${fineDial ? `One click moves the grind by about ${(spec.step / slope).toFixed(2)} of a point on the 1–10 universal scale.` : `One ${unitSing} on this grinder moves the grind by about ${(1 / slope).toFixed(2)} of a point on the 1–10 universal scale — so roughly ${Math.max(1, Math.round(slope * 0.5))} ${
       Math.max(1, Math.round(slope * 0.5)) === 1 ? unitSing : unitSing + 's'
-    } is the smallest change worth making between brews.</p>
+    } is the smallest change worth making between brews.`}</p>
 
     <div class="midcta">
-      <p>A chart gets you a starting number and then stops. <strong>Coffee Aeye quotes every recipe in ${esc(spec.short)} ${esc(spec.unit)} to begin with</strong> — and when you rate the brew, it tells you which way to move and how many, on this dial.</p>
+      <p>A chart gets you a starting number and then stops. <strong>Coffee Aeye quotes every recipe in ${esc(spec.short)} ${esc(unit)} to begin with</strong> — and when you rate the brew, it tells you which way to move and how many, on this dial.</p>
       <a class="go" href="${PLAY(`grinder-${spec.id}-mid`)}">€4.29 on Google Play</a>
     </div>
 
     <h2>Where these numbers come from</h2>
-    <p>Two anchors, and interpolation between them. Espresso and French press are the only two bands that manufacturers and community charts actually document with any consistency, so those are the fixed points: <strong>espresso at ${formatSetting(spec, spec.espresso)}</strong> and <strong>French press at ${formatSetting(spec, spec.frenchPress)}</strong>. Everything between is a straight line drawn through them, quantised to the ${unitSing} this dial actually resolves.</p>
+    <p>${anchorInfo} The chart draws a straight line between the two points and rounds each result to the nearest available step.</p>
     <p>Absolute accuracy is not possible and this page will not claim it. Burr wear, per-unit zero points and assembly tolerances all shift where a number lands. What the two-anchor method gives you is the right <em>shape</em> — correct spacing between methods, correct direction of travel — which is what you need to dial in efficiently. The rest comes from calibration.</p>
 
     <h2>How this grinder works</h2>
     <p>${esc(spec.mechanics)}</p>
 
     <h2>Calibrating the chart to your own ${esc(spec.short)}</h2>
-    <p>If the chart runs consistently coarse or fine for you, do not nudge every row. Re-anchor it:</p>
+${filterOnly ? `    <p>Start with the V60 row and brew with a fixed dose and water temperature. Adjust one step at a time, then record the setting that tastes best. Repeat with French press to check the coarse end. Leave the espresso reference as supplied.</p>` : `    <p>If the chart runs consistently coarse or fine for you, do not nudge every row. Re-anchor it:</p>
     <ol>
       <li>Find <strong>your</strong> espresso mark — the ${unitSing} where a 1:2 shot in about 28 seconds actually happens on your machine. If you do not pull espresso, use the finest point where a moka pot does not choke.</li>
       <li>Find <strong>your</strong> French press mark — coarse enough that a four-minute steep is clean rather than muddy, and the plunger does not fight you.</li>
       <li>Enter both in Coffee Aeye. Replacing the two anchors corrects the zero point <em>and</em> the slope at once, and every method in between re-derives from your own two numbers.</li>
     </ol>
-    <p>This matters more on some grinders than others — it matters most anywhere the dial is stepless or the zero is set by hand.</p>
+    <p>This matters more on some grinders than others — it matters most anywhere the dial is stepless or the zero is set by hand.</p>`}
 
     <h2>Known quirks of the ${esc(spec.short)}</h2>
 ${spec.quirks
@@ -448,15 +499,15 @@ ${spec.quirks
       </tbody>
     </table>
     </div>
-    <p>On this dial, ${Math.max(1, Math.round(slope * 0.5))}–${Math.max(2, Math.round(slope))} ${unitSing}s is one meaningful step. Change one thing per brew. The full method is in the <a href="../guides/v60-dial-in.html">V60 dial-in guide</a>.</p>
+    <p>${fineDial ? 'Start with one or two clicks (0.1–0.2 on the dial).' : `On this dial, ${Math.max(1, Math.round(slope * 0.5))}–${Math.max(2, Math.round(slope))} ${unitSing}s is one meaningful step.`} Change one thing per brew. The full method is in the <a href="../guides/v60-dial-in.html">V60 dial-in guide</a>.</p>
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye holds this chart for all 18 supported grinders and closes the loop on it. Rate a brew and it converts the fault you tasted into a concrete move — <strong>how many ${spec.unit} on your ${esc(spec.short)}</strong>, in your own dial numbers, not a vague "grind finer". Calibrate your two anchors once and every recipe in the app re-derives to your unit. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — €4.29, one-time.</p>
+      <p>Coffee Aeye has charts for all ${SPECS.length} supported grinders. Rate a brew and the app suggests <strong>which way to adjust your ${esc(spec.short)} and by how much</strong>. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — €4.29, one-time.</p>
     </div>
 
     <h2>Convert a setting to another grinder</h2>
-    <p>Settings do not transfer between grinders — click sizes, burr geometry and zero points all differ. The <a href="../tools/grinder-converter.html">grinder converter</a> maps a ${esc(spec.short)} setting onto any of the other 17 through the same universal scale this chart is built on.</p>
+    <p>Settings do not transfer between grinders — click sizes, burr geometry and zero points all differ. The <a href="../tools/grinder-converter.html">grinder converter</a> maps your ${esc(spec.short)} setting onto any of the other ${SPECS.length - 1} through the same universal scale this chart is built on.</p>
 
     <h2>Other grinders</h2>
     <div class="hubgrid">
@@ -465,12 +516,12 @@ ${rel
     (s) => `      <a class="hubcard" href="${s.id}.html">
         <span class="hk">${esc(s.kind.split(',')[0])}</span>
         <strong>${esc(s.name)}</strong>
-        <span class="hd">V60 at ${formatBand(s, 4.5).replace(/<[^>]+>/g, '')} ${esc(s.unit)}</span>
+        <span class="hd">V60 at ${formatBand(s, 4.5).replace(/<[^>]+>/g, '')} ${esc(dialUnit(s))}</span>
       </a>`
   )
   .join('\n')}
     </div>
-    <p><a href="../grinders/">← All 18 grinder charts</a></p>
+    <p><a href="../grinders/">← All ${SPECS.length} grinder charts</a></p>
   </div>
 </main>
 
@@ -506,11 +557,11 @@ const summary = SPECS.map((s) => ({
   id: s.id,
   name: s.name,
   kind: s.kind,
-  unit: s.unit,
+  unit: dialUnit(s),
   range: `${formatSetting(s, s.min)}–${formatSetting(s, s.max)}`,
   step: s.step,
-  espresso: formatSetting(s, s.espresso),
-  fp: formatSetting(s, s.frenchPress),
+  espresso: resolve(s, U_ESP).belowRange ? null : formatSetting(s, resolve(s, U_ESP).setting),
+  fp: formatSetting(s, resolve(s, U_FP).setting),
   v60: formatBand(s, 4.5).replace(/<[^>]+>/g, ''),
   aeropress: formatBand(s, 3.5).replace(/<[^>]+>/g, ''),
   reachesEspresso: !resolve(s, 2.0).belowRange,
@@ -524,6 +575,7 @@ fs.writeFileSync(
       id: s.id, name: s.name, short: s.short, unit: s.unit,
       min: s.min, max: s.max, step: s.step,
       espresso: s.espresso, frenchPress: s.frenchPress,
+      clicksPerRotation: s.clicksPerRotation,
     })),
     null, 2
   )

@@ -14,6 +14,10 @@ const groups = [
   ['Electric — hopper', (s) => s.kind.startsWith('Electric') && !s.kind.includes('single dose')],
 ];
 
+const filterOnly = S.filter((s) => !s.reachesEspresso)
+  .map((s) => `<a href="${s.id}.html">${esc(s.name)}</a>`)
+  .join(' and ');
+
 const rows = S.map(
   (s) => `        <tr>
           <td><a href="${s.id}.html">${esc(s.name)}</a></td>
@@ -52,7 +56,7 @@ const ld = {
       url: 'https://coffeeaeye.com/grinders/',
       name: 'Coffee grinder settings charts',
       description:
-        'Grind setting charts for 18 coffee grinders, covering espresso through cold brew, built on a two-anchor mapping with an honest ± band.',
+        `Grind setting charts for ${S.length} coffee grinders, covering espresso through cold brew, built on a two-anchor mapping with an honest ± band.`,
       isPartOf: { '@id': 'https://coffeeaeye.com/#website' },
     },
     {
@@ -81,14 +85,14 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coffee grinder settings charts — 18 grinders, every brew method | Coffee Aeye</title>
-<meta name="description" content="Grind setting charts for 18 coffee grinders — Comandante, 1Zpresso, Baratza, Fellow, Niche, DF64, Timemore and more. Espresso to cold brew, with the ± band and calibration for your own unit.">
+<title>Coffee grinder settings charts — ${S.length} grinders, every brew method | Coffee Aeye</title>
+<meta name="description" content="Grind setting charts for ${S.length} coffee grinders — Comandante, 1Zpresso, Baratza, Fellow, Niche, DF64, Timemore and more. Espresso to cold brew, with the ± band and calibration for your own unit.">
 <link rel="canonical" href="https://coffeeaeye.com/grinders/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coffee Aeye">
 <meta property="og:url" content="https://coffeeaeye.com/grinders/">
-<meta property="og:title" content="Coffee grinder settings charts — 18 grinders">
-<meta property="og:description" content="Espresso to cold brew on 18 grinders, with an honest ± band and calibration for your own unit.">
+<meta property="og:title" content="Coffee grinder settings charts — ${S.length} grinders">
+<meta property="og:description" content="Espresso to cold brew on ${S.length} grinders, with an honest ± band and calibration for your own unit.">
 <meta property="og:image" content="https://coffeeaeye.com/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -126,7 +130,7 @@ ${JSON.stringify(ld, null, 2)}
     <div class="crumb"><a href="../index.html">Coffee Aeye</a> → Grinders</div>
     <div class="eyebrow">Grind charts</div>
     <h1>Grinder settings, ${S.length} grinders.</h1>
-    <p class="lead">Every chart here is built the same way: two documented anchors — where espresso sits and where French press sits — with everything in between interpolated and quantised to what the dial can actually resolve. Starting points with an honest ± band, not targets.</p>
+    <p class="lead">Pick your grinder to see settings from espresso to cold brew. Each chart uses the same grind scale and rounds to the steps on your dial. The ± band gives you a starting range for your first brew.</p>
 
     <h2>All ${S.length} at a glance</h2>
     <div class="tablewrap">
@@ -137,7 +141,7 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="note">One grinder in this list cannot reach an espresso grind at all. That is a property of the machine, not a gap in the data — the Fellow Ode is a brew-only grinder and its page says so plainly.</p>
+    <p class="note">The espresso reference is outside the range of the ${filterOnly}. For the <a href="kingrinder-k4-k6.html">KINGrinder K4 / K6</a>, 1.58 means one turn plus 58 clicks. The ± 1 allows one click either way.</p>
 
 ${cards}
 
