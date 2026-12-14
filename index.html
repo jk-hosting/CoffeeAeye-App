@@ -358,6 +358,10 @@
   }
   @media(max-width:520px){
     .gcard{flex-basis:82%}
+    /* Arial has closer fallback metrics to Archivo on small screens. */
+    body{font-family:"Archivo",Arial,sans-serif}
+    /* Keep the three headline lines intact while the web fonts load. */
+    .hero h1{font-size:clamp(30px,calc(11vw - 5.28px),40px)}
     .hero-media{width:min(360px,88%)}
   }
   @media(max-width:480px){
@@ -367,6 +371,7 @@
     .nav-links .navkeep{display:inline-flex;align-items:center;min-height:38px}
   }
 </style>
+<noscript><style>#motion video[data-src]{display:none}</style></noscript>
 </head>
 <body>
 <div class="glow"></div>
@@ -502,7 +507,8 @@
     <div class="motion">
       <div class="cell">
         <div class="media4">
-          <video loading="lazy" src="media/anim-brew-timer-intro.mp4?v=a45fa0e389" aria-label="The 4:6 brew timer counts down to the next pour, advances, pauses, resumes and skips a step." autoplay muted loop playsinline></video>
+          <video preload="none" data-src="media/anim-brew-timer-intro.mp4?v=a45fa0e389" aria-label="The 4:6 brew timer counts down to the next pour, advances, pauses, resumes and skips a step." autoplay muted loop playsinline></video>
+          <noscript><video controls preload="none" src="media/anim-brew-timer-intro.mp4?v=a45fa0e389" aria-label="The 4:6 brew timer counts down to the next pour, advances, pauses, resumes and skips a step." muted loop playsinline></video></noscript>
         </div>
         <div class="cap">
           <div class="k">Brew-along timer</div>
@@ -512,7 +518,8 @@
       </div>
       <div class="cell">
         <div class="media4">
-          <video loading="lazy" src="media/anim-stats-countup.mp4?v=50befa1264" aria-label="Rate a cup, review the week’s brews and average rating, and find saved settings in the brew log." autoplay muted loop playsinline></video>
+          <video preload="none" data-src="media/anim-stats-countup.mp4?v=50befa1264" aria-label="Rate a cup, review the week’s brews and average rating, and find saved settings in the brew log." autoplay muted loop playsinline></video>
+          <noscript><video controls preload="none" src="media/anim-stats-countup.mp4?v=50befa1264" aria-label="Rate a cup, review the week’s brews and average rating, and find saved settings in the brew log." muted loop playsinline></video></noscript>
         </div>
         <div class="cap">
           <div class="k">Your week, counted</div>
@@ -691,5 +698,27 @@
 
 </div>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "70fc1e4b83fd430d870380c7c7ecb55c"}'></script>
+<script>
+  // Some browsers fetch autoplay videos immediately, even with preload="none".
+  (() => {
+    const clips = document.querySelectorAll('#motion video[data-src]');
+    const load = video => {
+      video.src = video.dataset.src;
+      video.removeAttribute('data-src');
+    };
+    if (!('IntersectionObserver' in window)) {
+      clips.forEach(load);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        load(entry.target);
+      }
+    }, {rootMargin: '300px 0px'});
+    clips.forEach(video => observer.observe(video));
+  })();
+</script>
 </body>
 </html>
