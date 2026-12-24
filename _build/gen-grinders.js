@@ -537,6 +537,7 @@ ${rel
       <a href="../scales.html">Scales</a>
       <a href="../support.html">Support</a>
       <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
     </div>
   </div>
 </footer>

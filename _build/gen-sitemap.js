@@ -3,6 +3,7 @@ const fs = require('fs');
 const S = require('./summary.json');
 const grinderUpdate = '2026-12-13';
 const originalDate = '2026-08-17';
+const termsDate = '2026-12-24';
 const B = 'https://coffeeaeye.com';
 
 const urls = [
@@ -22,8 +23,9 @@ const urls = [
   ['/guides/roast-date-vs-best-before.html', '0.7', originalDate],
   ['/scales.html', '0.7'],
   ...S.map((s) => ['/grinders/' + s.id + '.html', '0.7']),
-  ['/support.html', '0.5', originalDate],
-  ['/privacy.html', '0.3', originalDate],
+  ['/support.html', '0.5', termsDate],
+  ['/privacy.html', '0.3', termsDate],
+  ['/terms.html', '0.3', termsDate],
 ];
 
 const body = urls

@@ -37,6 +37,7 @@ const FOOT = (depth) => `<footer>
       <a href="${depth}scales.html">Scales</a>
       <a href="${depth}support.html">Support</a>
       <a href="${depth}privacy.html">Privacy</a>
+      <a href="${depth}terms.html">Terms</a>
     </div>
   </div>
 </footer>`;
