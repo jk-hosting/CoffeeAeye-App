@@ -119,7 +119,7 @@ ${JSON.stringify(ld, null, 2)}
       <a class="nav-link" href="../guides/">Guides</a>
       <a class="btn" href="${PLAY('grinders-hub')}">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 2.5v19l16-9.5-16-9.5z"/></svg>
-        Get the app
+        Free trial
       </a>
     </div>
   </div>
@@ -154,7 +154,7 @@ ${cards}
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye carries all ${S.length} charts, plus a custom-grinder path for anything not on this list. Rate a brew and it turns the fault you tasted into a concrete move — how many clicks, which direction, on your dial. Modified burrs? It knows the published chart no longer applies and falls back to a descriptor rather than quoting you a false number. <a href="${PLAY('grinders-hub-body')}">Get it on Google Play</a> — free for 7 days, then €5.49 once. No subscription.</p>
+      <p>Coffee Aeye carries all ${S.length} charts, plus a custom-grinder path for anything not on this list. Rate a brew and it turns the fault you tasted into a concrete move — how many clicks, which direction, on your dial. Modified burrs? It knows the published chart no longer applies and falls back to a descriptor rather than quoting you a false number. <a href="${PLAY('grinders-hub-body')}">Get it on Google Play</a> — 7-day free trial, then €5.49 once. No subscription.</p>
     </div>
 
     <h2>Not on the list?</h2>

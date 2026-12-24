@@ -19,7 +19,7 @@ const NAV = (depth, campaign) => `<nav>
       <a class="nav-link" href="${depth}guides/">Guides</a>
       <a class="btn" href="${PLAY(campaign)}">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 2.5v19l16-9.5-16-9.5z"/></svg>
-        Get the app
+        Free trial
       </a>
     </div>
   </div>
@@ -170,7 +170,7 @@ ${NAV('../', 'tool-grinder-converter')}
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye does this conversion on every recipe automatically — every brew you open shows the grind in <em>your</em> grinder's numbers, not the recipe author's. Calibrate your own two anchors once and the whole library re-derives around your machine. Rate a brew and it tells you how many clicks to move, which direction, on your dial. <a href="${PLAY('tool-converter-body')}">Get it on Google Play</a> — free for 7 days, then €5.49 once.</p>
+      <p>Coffee Aeye does this conversion on every recipe automatically — every brew you open shows the grind in <em>your</em> grinder's numbers, not the recipe author's. Calibrate your own two anchors once and the whole library re-derives around your machine. Rate a brew and it tells you how many clicks to move, which direction, on your dial. <a href="${PLAY('tool-converter-body')}">Get it on Google Play</a> — 7-day free trial, then €5.49 once.</p>
     </div>
 
     <h2>More tools</h2>

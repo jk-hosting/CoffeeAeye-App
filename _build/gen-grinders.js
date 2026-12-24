@@ -426,7 +426,7 @@ ${JSON.stringify(ld, null, 2)}
       <a class="nav-link" href="../guides/">Guides</a>
       <a class="btn" href="${PLAY(`grinder-${spec.id}`)}">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 2.5v19l16-9.5-16-9.5z"/></svg>
-        Get the app
+        Free trial
       </a>
     </div>
   </div>
@@ -462,7 +462,7 @@ ${methodRows(spec)}
 
     <div class="midcta">
       <p>A chart gets you a starting number and then stops. <strong>Coffee Aeye quotes every recipe in ${esc(spec.short)} ${esc(unit)} to begin with</strong> — and when you rate the brew, it tells you which way to move and how many, on this dial.</p>
-      <a class="go" href="${PLAY(`grinder-${spec.id}-mid`)}">Free for 7 days, then €5.49</a>
+      <a class="go" href="${PLAY(`grinder-${spec.id}-mid`)}">7-day free trial, then €5.49</a>
     </div>
 
     <h2>Where these numbers come from</h2>
@@ -503,7 +503,7 @@ ${spec.quirks
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye has charts for all ${SPECS.length} supported grinders. Rate a brew and the app suggests <strong>which way to adjust your ${esc(spec.short)} and by how much</strong>. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — free for 7 days, then €5.49 once.</p>
+      <p>Coffee Aeye has charts for all ${SPECS.length} supported grinders. Rate a brew and the app suggests <strong>which way to adjust your ${esc(spec.short)} and by how much</strong>. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — 7-day free trial, then €5.49 once.</p>
     </div>
 
     <h2>Convert a setting to another grinder</h2>
