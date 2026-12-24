@@ -170,7 +170,7 @@ ${NAV('../', 'tool-grinder-converter')}
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye does this conversion on every recipe automatically — every brew you open shows the grind in <em>your</em> grinder's numbers, not the recipe author's. Calibrate your own two anchors once and the whole library re-derives around your machine. Rate a brew and it tells you how many clicks to move, which direction, on your dial. <a href="${PLAY('tool-converter-body')}">Get it on Google Play</a> — 7-day free trial, then €5.49 once.</p>
+      <p>Coffee Aeye does this conversion on every recipe automatically — every brew you open shows the grind in <em>your</em> grinder's numbers, not the recipe author's. Calibrate your own two anchors once and the whole library re-derives around your machine. Rate a brew and it tells you how many clicks to move, which direction, on your dial. <a href="${PLAY('tool-converter-body')}">Get it on Google Play</a> — 7-day free trial, then €5.49 once. Price varies by country.</p>
     </div>
 
     <h2>More tools</h2>

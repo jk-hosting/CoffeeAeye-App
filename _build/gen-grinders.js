@@ -503,7 +503,7 @@ ${spec.quirks
 
     <div class="callout">
       <div class="k">In the app</div>
-      <p>Coffee Aeye has charts for all ${SPECS.length} supported grinders. Rate a brew and the app suggests <strong>which way to adjust your ${esc(spec.short)} and by how much</strong>. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — 7-day free trial, then €5.49 once.</p>
+      <p>Coffee Aeye has charts for all ${SPECS.length} supported grinders. Rate a brew and the app suggests <strong>which way to adjust your ${esc(spec.short)} and by how much</strong>. <a href="${PLAY(`grinder-${spec.id}-body`)}">Get it on Google Play</a> — 7-day free trial, then €5.49 once. Price varies by country.</p>
     </div>
 
     <h2>Convert a setting to another grinder</h2>
