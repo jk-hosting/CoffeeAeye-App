@@ -374,7 +374,7 @@ function page(spec) {
           name: 'Coffee Aeye',
           logo: 'https://coffeeaeye.com/C1.png',
         },
-        about: { '@type': 'Product', name: spec.name, category: 'Coffee grinder' },
+        about: { '@type': 'Thing', name: spec.name },
       },
       {
         '@type': 'BreadcrumbList',
